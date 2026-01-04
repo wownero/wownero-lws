@@ -1,4 +1,5 @@
 # Copyright (c) 2022-2023, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -26,15 +27,15 @@
 # STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-add_library(monero-lws-unit-rpc OBJECT admin.test.cpp)
+add_library(wownero-lws-unit-rpc OBJECT admin.test.cpp)
 target_link_libraries(
-  monero-lws-unit-rpc
-  monero-lws-unit-db
-  monero-lws-unit-framework
-  monero-lws-common
-  monero-lws-db
-  monero-lws-rpc
-  monero-lws-wire-json
-  monero::libraries
+  wownero-lws-unit-rpc
+  wownero-lws-unit-db
+  wownero-lws-unit-framework
+  wownero-lws-common
+  wownero-lws-db
+  wownero-lws-rpc
+  wownero-lws-wire-json
+  wownero::libraries
 )
-#add_test(monero-lws-unit)
+#add_test(wownero-lws-unit)

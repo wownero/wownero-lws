@@ -1,4 +1,5 @@
 # Copyright (c) 2022, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -27,11 +28,11 @@
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-add_library(monero-lws-unit-wire-json OBJECT read.write.test.cpp)
+add_library(wownero-lws-unit-wire-json OBJECT read.write.test.cpp)
 target_link_libraries(
-  monero-lws-unit-wire-json
-  monero-lws-unit-framework
-  monero-lws-wire-json
-  monero::libraries
+  wownero-lws-unit-wire-json
+  wownero-lws-unit-framework
+  wownero-lws-wire-json
+  wownero::libraries
 )
 

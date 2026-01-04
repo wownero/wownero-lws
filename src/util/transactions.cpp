@@ -45,7 +45,7 @@ void lws::decrypt_payment_id(crypto::hash8& out, const crypto::key_derivation& k
     out.data[b] ^= hash.data[b];
 }
 
-boost::optional<std::pair<std::uint64_t, rct::key>> lws::decode_amount(const rct::key& commitment, const rct::ecdhTuple& info, const crypto::key_derivation& sk, std::size_t index, const bool bulletproof2)
+boost::optional<std::pair<std::uint64_t, rct::key>> lws::decode_amount(const rct::key& commitment, const rct::ecdhTuple& info, const crypto::key_derivation& sk, std::size_t index, const bool bulletproof2, const std::uint8_t rct_type)
 {
   crypto::secret_key scalar{};
   crypto::derivation_to_scalar(sk, index, scalar);
@@ -55,7 +55,14 @@ boost::optional<std::pair<std::uint64_t, rct::key>> lws::decode_amount(const rct
 
   rct::key Ctmp;
   rct::addKeys2(Ctmp, copy.mask, copy.amount, rct::H);
-  if (rct::equalKeys(commitment, Ctmp))
+  
+  // Wownero BulletproofPlus: commitments are stored in "divided by 8" form
+  // Must multiply by 8 (scalarmult8) before comparing
+  rct::key C = commitment;
+  if (rct_type == rct::RCTTypeBulletproofPlus)
+    C = rct::scalarmult8(C);
+  
+  if (rct::equalKeys(C, Ctmp))
     return {{rct::h2d(copy.amount), copy.mask}};
   return boost::none;
 }

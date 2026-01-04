@@ -1,4 +1,5 @@
 # Copyright (c) 2022-2023, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -26,7 +27,7 @@
 # STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-add_library(monero-lws-unit-db OBJECT
+add_library(wownero-lws-unit-db OBJECT
   account.test.cpp
   chain.test.cpp
   data.test.cpp
@@ -35,11 +36,11 @@ add_library(monero-lws-unit-db OBJECT
   webhook.test.cpp
 )
 target_link_libraries(
-  monero-lws-unit-db
-  monero-lws-unit-framework
-  monero-lws-common
-  monero-lws-db
-  monero::libraries
+  wownero-lws-unit-db
+  wownero-lws-unit-framework
+  wownero-lws-common
+  wownero-lws-db
+  wownero::libraries
   ${Boost_PROGRAM_OPTIONS_LIBRARY}
 )
-#add_test(monero-lws-unit)
+#add_test(wownero-lws-unit)

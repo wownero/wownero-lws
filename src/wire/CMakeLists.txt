@@ -1,4 +1,5 @@
 # Copyright (c) 2020-2023, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -26,12 +27,12 @@
 # STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-set(monero-lws-wire_sources error.cpp read.cpp write.cpp)
-set(monero-lws-wire_headers error.h field.h filters.h fwd.h json.h read.h traits.h vector.h write.h)
+set(wownero-lws-wire_sources error.cpp read.cpp write.cpp)
+set(wownero-lws-wire_headers error.h field.h filters.h fwd.h json.h read.h traits.h vector.h write.h)
 
-add_library(monero-lws-wire ${monero-lws-wire_sources} ${monero-lws-wire_headers})
-target_include_directories(monero-lws-wire PUBLIC "${LMDB_INCLUDE}")
-target_link_libraries(monero-lws-wire PRIVATE monero::libraries)
+add_library(wownero-lws-wire ${wownero-lws-wire_sources} ${wownero-lws-wire_headers})
+target_include_directories(wownero-lws-wire PUBLIC "${LMDB_INCLUDE}")
+target_link_libraries(wownero-lws-wire PRIVATE wownero::libraries)
 
 add_subdirectory(json)
 add_subdirectory(msgpack)

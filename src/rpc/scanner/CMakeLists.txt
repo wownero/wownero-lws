@@ -1,4 +1,5 @@
 # Copyright (c) 2024, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -26,12 +27,12 @@
 # STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-set(monero-lws-rpc-scanner_sources
+set(wownero-lws-rpc-scanner_sources
   client.cpp commands.cpp connection.cpp queue.cpp server.cpp write_commands.cpp
 )
-set(monero-lws-rpc-scanner_headers
+set(wownero-lws-rpc-scanner_headers
   client.h commands.h connection.h fwd.h queue.h read_commands.h server.h write_commands.h
 )
 
-add_library(monero-lws-rpc-scanner ${monero-lws-rpc-scanner_sources} ${monero-lws-rpc-scanner_headers})
-target_link_libraries(monero-lws-rpc-scanner monero::libraries monero-lws-wire-msgpack)
+add_library(wownero-lws-rpc-scanner ${wownero-lws-rpc-scanner_sources} ${wownero-lws-rpc-scanner_headers})
+target_link_libraries(wownero-lws-rpc-scanner wownero::libraries wownero-lws-wire-msgpack)

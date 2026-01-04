@@ -1,4 +1,5 @@
 # Copyright (c) 2024, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -28,5 +29,5 @@
 
 add_subdirectory(http)
 
-add_library(monero-lws-unit-net)
-target_link_libraries(monero-lws-unit-net monero-lws-unit-net-http)
+add_library(wownero-lws-unit-net)
+target_link_libraries(wownero-lws-unit-net wownero-lws-unit-net-http)
