@@ -1,4 +1,5 @@
 # Copyright (c) 2022-2023, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -30,11 +31,11 @@
 add_subdirectory(json)
 add_subdirectory(msgpack)
 
-add_library(monero-lws-unit-wire OBJECT read.write.test.cpp read.test.cpp)
+add_library(wownero-lws-unit-wire OBJECT read.write.test.cpp read.test.cpp)
 target_link_libraries(
-  monero-lws-unit-wire
-  monero-lws-unit-framework
-  monero-lws-wire
-  monero::libraries
+  wownero-lws-unit-wire
+  wownero-lws-unit-framework
+  wownero-lws-wire
+  wownero::libraries
 )
-#add_test(monero-lws-unit)
+#add_test(wownero-lws-unit)

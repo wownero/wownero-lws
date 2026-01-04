@@ -3178,8 +3178,14 @@ namespace db
           std::min(lmdb::to_native(last_block.id), last_update);
 
         const std::uint64_t offset = last_same - lmdb::to_native(height);
-        if (MONERO_UNWRAP(do_get_block_hash(*blocks_cur, block_id(last_same))) != *(chain_copy.begin() + offset))
+        const crypto::hash stored_hash = MONERO_UNWRAP(do_get_block_hash(*blocks_cur, block_id(last_same)));
+        const crypto::hash scanner_hash = *(chain_copy.begin() + offset);
+        if (stored_hash != scanner_hash)
+        {
+          MERROR("Hash mismatch at block " << last_same << ": DB has " << stored_hash << ", scanner has " << scanner_hash << ". FORCING ROLLBACK to " << last_same);
+          MONERO_CHECK(rollback_chain(this->db->tables, txn, *blocks_cur, block_id(last_same)));
           return {lws::error::blockchain_reorg};
+        }
 
         chain_copy.remove_prefix(offset + 1);
         MONERO_CHECK(

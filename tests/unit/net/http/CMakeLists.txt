@@ -1,4 +1,5 @@
 # Copyright (c) 2024, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -26,9 +27,9 @@
 # STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-add_library(monero-lws-unit-net-http OBJECT client.test.cpp)
+add_library(wownero-lws-unit-net-http OBJECT client.test.cpp)
 target_link_libraries(
-  monero-lws-unit-net-http
-  monero-lws-net-http
-  monero-lws-unit-framework
-  monero::libraries)
+  wownero-lws-unit-net-http
+  wownero-lws-net-http
+  wownero-lws-unit-framework
+  wownero::libraries)

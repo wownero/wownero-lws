@@ -1,4 +1,5 @@
 # Copyright (c) 2024, The Monero Project
+# Copyright (c) 2024-2025, The Wownero Project
 #
 # All rights reserved.
 #
@@ -28,8 +29,8 @@
 
 add_subdirectory(http)
 
-set(monero-lws-net_sources zmq_async.cpp)
-set(monero-lws-net_headers zmq_async.h)
+set(wownero-lws-net_sources zmq_async.cpp)
+set(wownero-lws-net_headers zmq_async.h)
 
-add_library(monero-lws-net ${monero-lws-net_sources} ${monero-lws-net_headers})
-target_link_libraries(monero-lws-net monero-lws-net-http monero::libraries)
+add_library(wownero-lws-net ${wownero-lws-net_sources} ${wownero-lws-net_headers})
+target_link_libraries(wownero-lws-net wownero-lws-net-http wownero::libraries)
