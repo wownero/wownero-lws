@@ -72,7 +72,7 @@ set(wownero-lws-common_headers config.h error.h fwd.h)
 add_library(wownero-lws-common ${wownero-lws-common_sources} ${wownero-lws-common_headers})
 target_link_libraries(wownero-lws-common wownero::libraries)
 
-add_library(wownero-lws-daemon-common rest_server.cpp scanner.cpp)
+add_library(wownero-lws-daemon-common rest_server.cpp scanner.cpp mempool.cpp)
 target_include_directories(wownero-lws-daemon-common PUBLIC ${ZMQ_INCLUDE_PATH})
 target_link_libraries(wownero-lws-daemon-common
   PUBLIC

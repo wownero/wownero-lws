@@ -57,6 +57,13 @@ if(NOT SANITIZER STREQUAL "OFF")
   endif()
 endif()
 
+option(LWS_DEAD_FUNCTION_REMOVAL "Attempt gcc dead code elimination" OFF)
+if (LWS_DEAD_FUNCTION_REMOVAL)
+  add_compile_options("-ffunction-sections")
+  add_compile_options("-fdata-sections")
+  add_link_options("-Wl,--gc-sections")
+endif()
+
 if(STATIC)
   if(MSVC)
     set(CMAKE_FIND_LIBRARY_SUFFIXES .lib .dll.a .a ${CMAKE_FIND_LIBRARY_SUFFIXES})
@@ -240,6 +247,7 @@ set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
 
 # boost
+
 set(Boost_NO_BOOST_CMAKE ON)
 
 # If Wownero was built statically, we should probably do the same

@@ -34,9 +34,10 @@ target_link_libraries(wownero-lws-unit-framework)
 add_subdirectory(db)
 add_subdirectory(net)
 add_subdirectory(rpc)
+add_subdirectory(util)
 add_subdirectory(wire)
 
-add_executable(wownero-lws-unit main.cpp rest.test.cpp scanner.test.cpp)
+add_executable(wownero-lws-unit main.cpp mempool.test.cpp rest.test.cpp scanner.test.cpp)
 target_link_libraries(wownero-lws-unit
   wownero::libraries
   wownero-lws-daemon-common
@@ -45,6 +46,7 @@ target_link_libraries(wownero-lws-unit
   wownero-lws-unit-net
   wownero-lws-unit-net-http
   wownero-lws-unit-rpc
+  wownero-lws-unit-util
   wownero-lws-unit-wire
   wownero-lws-unit-wire-json
   wownero-lws-unit-wire-msgpack

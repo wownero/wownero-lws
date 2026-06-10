@@ -27,7 +27,7 @@
 # STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
 # THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-add_library(wownero-lws-unit-rpc OBJECT admin.test.cpp)
+add_library(wownero-lws-unit-rpc OBJECT admin.test.cpp pull.test.cpp pull.test.h)
 target_link_libraries(
   wownero-lws-unit-rpc
   wownero-lws-unit-db

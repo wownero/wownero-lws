@@ -41,6 +41,7 @@
 
 namespace lws
 {
+  class mempool;
   struct rest_server_data;
   class rest_server
   {
@@ -60,6 +61,7 @@ namespace lws
     {
       epee::net_utils::ssl_authentication_t auth;
       std::vector<std::string> access_controls;
+      std::chrono::seconds feed_timeout;
       std::size_t threads;
       std::uint32_t max_subaddresses;
       epee::net_utils::ssl_verification_t webhook_verify;
@@ -69,7 +71,13 @@ namespace lws
       bool auto_accept_import;
     };
 
-    explicit rest_server(epee::span<const std::string> addresses, std::vector<std::string> admin, db::storage disk, rpc::client client, configuration config);
+    explicit rest_server(
+      epee::span<const std::string> addresses,
+      std::vector<std::string> admin,
+      db::storage disk,
+      rpc::client client,
+      std::shared_ptr<lws::mempool> mempool,
+      configuration config);
 
     rest_server(rest_server&&) = delete;
     rest_server(rest_server const&) = delete;

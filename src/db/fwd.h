@@ -32,6 +32,7 @@
 namespace lws
 {
   class account;
+  class mempool_receive;
 
 namespace db
 {
@@ -56,6 +57,7 @@ namespace db
   struct request_info;
   struct spend;
   class storage;
+  class storage_reader;
   struct subaddress_map;
   struct transaction_link;
   struct view_key;
